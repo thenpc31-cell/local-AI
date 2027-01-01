@@ -1,0 +1,43 @@
+.message {
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #252731;
+  border-radius: 13px;
+  margin-bottom: 12px;
+  background: #12141b;
+}
+
+.message-avatar {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #242032;
+  color: #b9a4ff;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.message.user .message-avatar {
+  background: #25302e;
+  color: #86efac;
+}
+
+.message-content span {
+  color: #a78bfa;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.message.user .message-content span {
+  color: #86efac;
+}
+
+.message-content p {
+  color: #dedee5;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 7px 0 0;
+}

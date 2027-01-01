@@ -1,0 +1,25 @@
+.topbar {
+  height: 75px;
+  border-bottom: 1px solid #22242d;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 35px;
+}
+
+.topbar-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.online-label {
+  color: #4ade80;
+  font-size: 11px;
+  margin-left: 14px;
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    padding: 0 18px;
+  }
+}

@@ -1,0 +1,54 @@
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Audio uploads
+server/uploads/
+*.wav
+*.mp3
+*.webm
+*.m4a
+
+# Piper runtime and models
+piper/
+!piper/README.md
+
+# Whisper runtime and models
+whisper.cpp/
+!whisper.cpp/README.md
+
+# Build files
+dist/
+build/
+coverage/
+
+# Postman
+.postman/
+postman/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

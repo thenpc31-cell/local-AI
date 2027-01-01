@@ -1,0 +1,29 @@
+.voice-area {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+}
+
+.mic-button {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  border: 1px solid #514078;
+  background: linear-gradient(135deg, #9b7aea, #7045cb);
+  color: white;
+  font-size: 21px;
+  cursor: pointer;
+  box-shadow: 0 5px 24px #8b5cf655;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.mic-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 32px #8b5cf688;
+}
+
+.mic-button.active {
+  background: #dc5365;
+  border-color: #dc5365;
+  box-shadow: 0 0 24px #dc536577;
+}
