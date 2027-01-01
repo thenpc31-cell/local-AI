@@ -6,8 +6,7 @@ const fs = require("fs/promises");
 
 const execFileAsync = promisify(execFile);
 
-const WHISPER_DIR =
-  "C:\\Users\\mike tost\\Desktop\\AI speach\\whisper.cpp";
+const WHISPER_DIR = path.resolve(__dirname, "../../whisper.cpp");
 
 const WHISPER_EXECUTABLE = path.join(
   WHISPER_DIR,
