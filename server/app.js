@@ -2,6 +2,8 @@ const express = require("express");
 const cors = require("cors");
 const path = require("path");
 
+require("./database/init");
+
 const aiRoutes = require("./routes/chatRoutes");
 const speechRoutes = require("./routes/speechRoutes");
 const chatManagementRoutes = require("./routes/chatManagementRoutes");

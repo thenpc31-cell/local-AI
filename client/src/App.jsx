@@ -28,6 +28,13 @@ function App() {
 
   // Load existing chats when the application starts.
   useEffect(() => {
+    async function loadMessages(chatId) {
+      const response = await fetch(`${API_URL}/chats/${chatId}/messages`);
+      if (!response.ok) throw new Error("Could not load messages.");
+      const data = await response.json();
+      setMessages(data.messages.length ? data.messages : [welcomeMessage]);
+    }
+
     async function initializeChats() {
       try {
         const response = await fetch(`${API_URL}/chats`);
@@ -41,6 +48,7 @@ function App() {
         if (data.chats.length > 0) {
           setChats(data.chats);
           setActiveChatId(data.chats[0].id);
+          await loadMessages(data.chats[0].id);
         } else {
           await createNewChat();
         }
@@ -89,11 +97,20 @@ function App() {
   }
 
   // Switch between chats.
-  function selectChat(chatId) {
+  async function selectChat(chatId) {
     if (loading) return;
 
     setActiveChatId(chatId);
-    setMessages([welcomeMessage]);
+    setMessages([]);
+    try {
+      const response = await fetch(`${API_URL}/chats/${chatId}/messages`);
+      if (!response.ok) throw new Error("Could not load messages.");
+      const data = await response.json();
+      setMessages(data.messages.length ? data.messages : [welcomeMessage]);
+    } catch (error) {
+      console.error("Load messages error:", error);
+      setMessages([welcomeMessage]);
+    }
   }
 
   // Delete a chat.
@@ -115,18 +132,35 @@ function App() {
 
       if (activeChatId === chatId) {
         if (updatedChats.length > 0) {
-          setActiveChatId(updatedChats[0].id);
+          await selectChat(updatedChats[0].id);
         } else {
           setActiveChatId(null);
           await createNewChat();
         }
 
-        setMessages([welcomeMessage]);
+        if (updatedChats.length === 0) setMessages([welcomeMessage]);
       }
 
     } catch (error) {
       console.error("Delete chat error:", error);
     }
+  }
+
+  async function renameChat(chatId, title) {
+    const response = await fetch(`${API_URL}/chats/${chatId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title })
+    });
+
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.error || "Could not rename chat.");
+    }
+
+    setChats((previous) => previous.map((chat) => (
+      chat.id === chatId ? { ...chat, title: data.chat.title } : chat
+    )));
   }
 
   // Send a text message.
@@ -346,6 +380,7 @@ function App() {
         onNewChat={createNewChat}
         onSelectChat={selectChat}
         onDeleteChat={deleteChat}
+        onRenameChat={renameChat}
       />
 
       <main className="main">

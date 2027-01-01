@@ -6,7 +6,8 @@ function Sidebar({
   activeChatId,
   onNewChat,
   onSelectChat,
-  onDeleteChat
+  onDeleteChat,
+  onRenameChat
 }) {
   return (
     <aside className="sidebar">
@@ -47,7 +48,7 @@ function Sidebar({
           {chats.map((chat) => (
             <div
               key={chat.id}
-              className={`sidebar-item ${
+              className={`sidebar-item chat-row ${
                 activeChatId === chat.id ? "active" : ""
               }`}
             >
@@ -62,6 +63,23 @@ function Sidebar({
                 </span>
 
                 <span>{chat.title}</span>
+              </button>
+
+              <button
+                type="button"
+                className="edit-chat"
+                title={`Edit ${chat.title}`}
+                aria-label={`Edit ${chat.title}`}
+                onClick={() => {
+                  const title = window.prompt("Rename chat", chat.title);
+                  if (title !== null && title.trim()) {
+                    onRenameChat(chat.id, title.trim()).catch((error) => {
+                      window.alert(error.message);
+                    });
+                  }
+                }}
+              >
+                Edit
               </button>
 
               <button

@@ -2,7 +2,8 @@
 const {
   createChat,
   getChats,
-  deleteChat
+  deleteChat,
+  renameChat
 } = require("../database/db");
 
 // Create a new chat
@@ -45,6 +46,33 @@ function list(req, res) {
   }
 }
 
+function updateTitle(req, res) {
+  const chatId = Number(req.params.id);
+  const title = typeof req.body.title === "string" ? req.body.title.trim() : "";
+
+  if (!Number.isInteger(chatId) || chatId <= 0) {
+    return res.status(400).json({ error: "Invalid chat ID." });
+  }
+
+  if (!title || title.length > 100) {
+    return res.status(400).json({
+      error: "Chat title must be between 1 and 100 characters."
+    });
+  }
+
+  try {
+    const result = renameChat(chatId, title);
+    if (result.changes === 0) {
+      return res.status(404).json({ error: "Chat not found." });
+    }
+
+    res.json({ chat: { id: chatId, title } });
+  } catch (error) {
+    console.error("Rename chat error:", error);
+    res.status(500).json({ error: "Could not rename chat." });
+  }
+}
+
 // Delete a chat and its memories
 function remove(req, res) {
   try {
@@ -80,5 +108,6 @@ function remove(req, res) {
 module.exports = {
   create,
   list,
+  updateTitle,
   remove
 };

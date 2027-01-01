@@ -1,5 +1,6 @@
 
 const aiService = require("../services/aiService");
+const { addMessage, getMessages } = require("../database/db");
 
 async function message(req, res) {
   const { message, chatId } = req.body;
@@ -25,11 +26,14 @@ async function message(req, res) {
     )
   : [];
 
+addMessage(Number(chatId), "user", message.trim());
+
 const answer = await aiService.generateAnswer(
   message.trim(),
   Number(chatId),
   history
 );
+    addMessage(Number(chatId), "assistant", answer);
     res.json({
       message: answer
     });
@@ -43,6 +47,22 @@ const answer = await aiService.generateAnswer(
   }
 }
 
+function listMessages(req, res) {
+  const chatId = Number(req.params.id);
+
+  if (!Number.isInteger(chatId) || chatId <= 0) {
+    return res.status(400).json({ error: "Invalid chat ID." });
+  }
+
+  try {
+    res.json({ messages: getMessages(chatId) });
+  } catch (error) {
+    console.error("List messages error:", error);
+    res.status(500).json({ error: "Could not retrieve messages." });
+  }
+}
+
 module.exports = {
-  message
+  message,
+  listMessages
 };

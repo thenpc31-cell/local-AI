@@ -30,6 +30,32 @@ function deleteChat(chatId) {
     .run(chatId);
 }
 
+function renameChat(chatId, title) {
+  return db
+    .prepare("UPDATE chats SET title = ? WHERE id = ?")
+    .run(title, chatId);
+}
+
+function addMessage(chatId, role, content) {
+  return db
+    .prepare(`
+      INSERT INTO messages (chat_id, role, content)
+      VALUES (?, ?, ?)
+    `)
+    .run(chatId, role, content);
+}
+
+function getMessages(chatId) {
+  return db
+    .prepare(`
+      SELECT role, content, created_at
+      FROM messages
+      WHERE chat_id = ?
+      ORDER BY id ASC
+    `)
+    .all(chatId);
+}
+
 // Memory functions
 
 function addMemory(chatId, content, category = "general", importance = 5) {
@@ -65,6 +91,9 @@ module.exports = {
   createChat,
   getChats,
   deleteChat,
+  renameChat,
+  addMessage,
+  getMessages,
   addMemory,
   readMemory,
   deleteMemory

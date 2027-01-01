@@ -1,6 +1,7 @@
 const speechService = require("../services/speechService");
 const aiService = require("../services/aiService");
 const voiceService = require("../services/voiceService");
+const { addMessage, getMessages } = require("../database/db");
 
 const path = require("path");
 const fs = require("fs/promises");
@@ -13,6 +14,12 @@ async function transcribe(req, res) {
   }
 
   let audioPath;
+  const chatId = Number(req.body.chatId);
+
+  if (!Number.isInteger(chatId) || chatId <= 0) {
+    await fs.unlink(req.file.path).catch(() => {});
+    return res.status(400).json({ error: "A valid chatId is required." });
+  }
 
   try {
     // Audio → Text (Whisper)
@@ -26,8 +33,13 @@ async function transcribe(req, res) {
     }
 
     // Text → AI response (Ollama)
-    const answer =
-      await aiService.generateAnswer(transcription);
+    addMessage(chatId, "user", transcription.trim());
+    const answer = await aiService.generateAnswer(
+      transcription.trim(),
+      chatId,
+      getMessages(chatId).slice(0, -1)
+    );
+    addMessage(chatId, "assistant", answer);
 
     // AI response → Audio (Piper)
     const cleanAnswer = answer
