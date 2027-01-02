@@ -1,4 +1,4 @@
-# Local AI Speech Assistant
+# LocalVoice
 
 A locally run chat assistant with persistent conversations and optional voice input and spoken responses. Chat replies are generated with Ollama; voice input is transcribed with Whisper.cpp, and assistant replies can be spoken with Piper.
 
